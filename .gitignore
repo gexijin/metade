@@ -1,0 +1,16 @@
+.DS_Store
+.Rhistory
+.RData
+
+# Data and outputs never go in git.
+/data
+/results
+/logs
+
+# Per-unit output of the harness: export, isolated store, per-gene CSVs.
+/deg/GSE*
+/deg/*.sqlite*
+/deg_validate/GSE*
+
+# Outside label sets used by the accuracy check. Internal use only.
+/accuracy/labels

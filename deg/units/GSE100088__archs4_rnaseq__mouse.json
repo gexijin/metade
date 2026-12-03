@@ -1,0 +1,36 @@
+{
+  "analysis_id": "GSE100088__archs4_rnaseq__mouse",
+  "notes": [
+    "MED12cKO heart ventricles from male mice [RNA-seq]. 6 GSMs, one factor, one contrast.",
+    "Chosen as the first Stage-3 test because the raw characteristic values map exactly",
+    "and a Med12 knockout carries its own positive control.",
+    "compare.expect_down is deliberately EMPTY: the contrast annotation already records",
+    "action=knockout / focal_entity=Med12, so 04 derives the positive control itself.",
+    "That is the sweep-wide screen; a unit needing a hand-written expectation here is",
+    "the exception, not the pattern.",
+    "GEO's GSM->genotype labels for this series are WRONG for 4 of 6 samples -- see",
+    "crosscheck below and deg/REPORT.md. The expected crosscheck verdict is",
+    "LABELS_DISAGREE, not labels_confirmed."
+  ],
+  "reference": {
+    "citation": "Baskin et al., MED12 regulates a transcriptional network of calcium-handling genes in the heart. JCI Insight 2017",
+    "pmcid": "PMC5518564",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5518564/"
+  },
+  "independent": {
+    "genes": ["MED12"]
+  },
+  "compare": {
+    "expect_down": [],
+    "expect_up": []
+  },
+  "crosscheck": {
+    "counts_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100088/suppl/GSE100088_RNAseq_count.txt.gz",
+    "pos_pattern": "CrePOS",
+    "neg_pattern": "CreNEG",
+    "min_margin": 0.1,
+    "expected_down": ["Atp2a2", "Gja1", "Gja5", "Kcnn1", "Pln", "Ryr2", "Tnnt1"],
+    "expected_up": ["Cacna1d", "Casq1", "Gja3", "Slc8a2"],
+    "ko": ["Med12"]
+  }
+}
