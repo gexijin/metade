@@ -1,0 +1,38 @@
+{
+  "name": "metade (R and Python)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "target": "development"
+  },
+  "initializeCommand": "umask 077; test -f .devcontainer/api.env || touch .devcontainer/api.env",
+  "runArgs": [
+    "--env-file",
+    "${localWorkspaceFolder}/.devcontainer/api.env"
+  ],
+  // The data files are outside the repository. Symlinks in data/ that point outside
+  // the workspace do not resolve inside the container, so mount the folder instead:
+  // set METADE_DATA on the host to the folder holding geomine_stage2.sqlite,
+  // GEOmetadb/ and external/ARCHS4/, then uncomment.
+  // "mounts": [
+  //   "source=${localEnv:METADE_DATA},target=${containerWorkspaceFolder}/data,type=bind"
+  // ],
+  "containerEnv": {
+    "OMP_NUM_THREADS": "1"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r",
+        "RDebugger.r-debugger",
+        "ms-python.python",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "r.rterm.linux": "/usr/local/bin/R",
+        "r.alwaysUseActiveTerminal": true,
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}

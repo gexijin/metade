@@ -14,3 +14,6 @@
 
 # Outside label sets used by the accuracy check. Internal use only.
 /accuracy/labels
+
+# Keys for the coding agents in the dev container.
+*.env
